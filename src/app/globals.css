@@ -1,26 +1,386 @@
 @import "tailwindcss";
 
+/* ============================================
+   Torre de Babel — Dark Sword & Sorcery Theme
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Background */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #1a1a24;
+  --bg-card: #12121c;
+  --bg-card-hover: #1a1a2a;
+  --bg-parchment: #2a2418;
+
+  /* Text */
+  --text-primary: #e8dcc8;
+  --text-secondary: #9a8e7a;
+  --text-muted: #6b6255;
+
+  /* Accents */
+  --accent-gold: #c9a84c;
+  --accent-gold-light: #e0c96a;
+  --accent-gold-dark: #8a6f2a;
+  --accent-fire: #d4451a;
+  --accent-fire-glow: #ff6b3d;
+  --accent-magic: #6b4cdb;
+  --accent-magic-glow: #9b7aff;
+  --accent-blood: #8b1a1a;
+  --accent-emerald: #2d6b3f;
+  --accent-ice: #4a8fa8;
+
+  /* Borders */
+  --border-ornate: #5a4a2a;
+  --border-subtle: #2a2a3a;
+
+  /* Race accent colors */
+  --race-human: #c9a84c;
+  --race-dwarf: #8b6914;
+  --race-orc: #4a8b2a;
+  --race-elf: #6b4cdb;
+  --race-ogre: #8b4a2a;
+  --race-goblin: #2a8b4a;
+
+  /* Shadows */
+  --shadow-glow-gold: 0 0 15px rgba(201, 168, 76, 0.3);
+  --shadow-glow-magic: 0 0 15px rgba(107, 76, 219, 0.3);
+  --shadow-glow-fire: 0 0 15px rgba(212, 69, 26, 0.3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-heading: var(--font-medieval-sharp);
+  --font-body: var(--font-caudex);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================
+   Base Styles
+   ============================================ */
+
+body {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(107, 76, 219, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(201, 168, 76, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(212, 69, 26, 0.02) 0%, transparent 50%);
+  color: var(--text-primary);
+  font-family: var(--font-body), 'Georgia', serif;
+  min-height: 100vh;
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-ornate);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold-dark);
+}
+
+/* ============================================
+   Typography Utilities
+   ============================================ */
+
+.font-heading {
+  font-family: var(--font-heading), 'Georgia', serif;
+}
+
+.font-body {
+  font-family: var(--font-body), 'Georgia', serif;
+}
+
+/* ============================================
+   Card Styles
+   ============================================ */
+
+.card-ornate {
+  background: var(--bg-card);
+  border: 1px solid var(--border-ornate);
+  border-radius: 4px;
+  position: relative;
+}
+
+.card-ornate::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 4px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--accent-gold-dark) 0%,
+    transparent 30%,
+    transparent 70%,
+    var(--accent-gold-dark) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.card-parchment {
+  background: linear-gradient(135deg, var(--bg-parchment) 0%, #1e1a12 100%);
+  border: 1px solid var(--border-ornate);
+  border-radius: 4px;
+}
+
+/* ============================================
+   Button Styles
+   ============================================ */
+
+.btn-fantasy {
+  background: linear-gradient(180deg, #2a2418 0%, #1a1610 100%);
+  border: 1px solid var(--accent-gold-dark);
+  color: var(--accent-gold-light);
+  font-family: var(--font-heading), 'Georgia', serif;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  padding: 0.5rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-fantasy:hover {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-glow-gold);
+  color: var(--accent-gold-light);
+  background: linear-gradient(180deg, #3a3020 0%, #2a2418 100%);
+}
+
+.btn-fantasy:active {
+  transform: translateY(1px);
+}
+
+.btn-fantasy-primary {
+  background: linear-gradient(180deg, var(--accent-gold-dark) 0%, #6a4f1a 100%);
+  border-color: var(--accent-gold);
+  color: #1a1610;
+  font-weight: bold;
+}
+
+.btn-fantasy-primary:hover {
+  background: linear-gradient(180deg, var(--accent-gold) 0%, var(--accent-gold-dark) 100%);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+}
+
+/* ============================================
+   Magical Item Shimmer Animation
+   ============================================ */
+
+@keyframes magical-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-magical {
+  background: linear-gradient(
+    90deg,
+    var(--accent-magic) 0%,
+    var(--accent-magic-glow) 25%,
+    var(--accent-gold-light) 50%,
+    var(--accent-magic-glow) 75%,
+    var(--accent-magic) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: magical-shimmer 3s linear infinite;
+}
+
+/* ============================================
+   Fire Flicker Animation (for headings)
+   ============================================ */
+
+@keyframes fire-flicker {
+  0%, 100% { text-shadow: 0 0 10px rgba(212, 69, 26, 0.5), 0 0 20px rgba(212, 69, 26, 0.3); }
+  25% { text-shadow: 0 0 12px rgba(212, 69, 26, 0.6), 0 0 25px rgba(212, 69, 26, 0.35); }
+  50% { text-shadow: 0 0 8px rgba(212, 69, 26, 0.4), 0 0 18px rgba(212, 69, 26, 0.25); }
+  75% { text-shadow: 0 0 14px rgba(212, 69, 26, 0.55), 0 0 22px rgba(212, 69, 26, 0.3); }
+}
+
+.text-fire {
+  animation: fire-flicker 2s ease-in-out infinite;
+  color: var(--accent-fire-glow);
+}
+
+/* ============================================
+   Ember Particles (for hero section)
+   ============================================ */
+
+@keyframes ember-rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(50px) scale(0);
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.ember {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent-fire-glow);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--accent-fire), 0 0 12px var(--accent-fire-glow);
+  animation: ember-rise linear infinite;
+  pointer-events: none;
+}
+
+/* ============================================
+   Gold Gradient Progress Bar
+   ============================================ */
+
+.budget-bar-track {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-ornate);
+  border-radius: 4px;
+  overflow: hidden;
+  height: 24px;
+}
+
+.budget-bar-fill {
+  background: linear-gradient(90deg, var(--accent-gold-dark), var(--accent-gold), var(--accent-gold-light));
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.budget-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 50%, rgba(0,0,0,0.1) 100%);
+}
+
+/* ============================================
+   Stat Block Styles
+   ============================================ */
+
+.stat-badge {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-ornate);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  text-align: center;
+  min-width: 48px;
+}
+
+.stat-badge-label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.stat-badge-value {
+  font-family: var(--font-heading), 'Georgia', serif;
+  font-size: 1.125rem;
+  color: var(--accent-gold-light);
+}
+
+/* ============================================
+   Ornamental SVG Divider
+   ============================================ */
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-ornate), transparent);
+}
+
+.ornament-divider-icon {
+  color: var(--accent-gold-dark);
+  font-size: 0.875rem;
+}
+
+/* ============================================
+   Tooltip Styles
+   ============================================ */
+
+.tooltip-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-ornate);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  max-width: 300px;
+  z-index: 50;
+}
+
+/* ============================================
+   Equipment Tab Styles
+   ============================================ */
+
+.tab-fantasy {
+  padding: 0.5rem 1rem;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-heading), 'Georgia', serif;
+  font-variant: small-caps;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab-fantasy:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-ornate);
+}
+
+.tab-fantasy-active {
+  color: var(--accent-gold-light);
+  border-bottom-color: var(--accent-gold);
+}
+
+/* ============================================
+   Modal Overlay
+   ============================================ */
+
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+/* ============================================
+   Selection Highlight
+   ============================================ */
+
+::selection {
+  background: var(--accent-gold-dark);
+  color: var(--text-primary);
 }
